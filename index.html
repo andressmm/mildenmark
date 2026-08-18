@@ -49,7 +49,7 @@ body{
   color:var(--text-dark);
   display:flex;
   justify-content:center;
-  padding:10px 0;
+  padding:0;
 }
 
 .app{
@@ -63,9 +63,13 @@ body{
     radial-gradient(circle at 50% 45%, rgba(138,63,240,.05), transparent 40%),
     #FFFFFF;
   overflow:hidden;
-  border-radius:32px;
+  
   box-shadow:0 20px 60px rgba(0,0,0,.08);
+  border-radius:0;
   position:relative;
+}
+@media (max-width:430px){
+  .app{ box-shadow:none; }
 }
 
 section, header{ padding:0 24px; }
@@ -373,9 +377,12 @@ section, header{ padding:0 24px; }
   display:grid;
   grid-template-columns:repeat(3, 1fr);
   gap:12px;
+  overflow:hidden;
 }
 .trust-logo{
   aspect-ratio:1/0.62;
+  min-width:0;
+  overflow:hidden;
   background:#F7F7F9;
   border:1px solid var(--border-soft);
   border-radius:var(--radius-md);
@@ -390,13 +397,17 @@ section, header{ padding:0 24px; }
   justify-content:center;
   width:100%;
   height:100%;
+  min-width:0;
 }
 .trust-logo img{
-  width:100%;
-  height:100%;
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
   object-fit:contain;
   filter:grayscale(1);
   opacity:.7;
+  display:block;
 }
 
 /* ---------- CTA FINAL ---------- */
@@ -451,7 +462,7 @@ section, header{ padding:0 24px; }
   opacity:0;
   pointer-events:none;
   transition:opacity .25s ease;
-  padding:10px 0;
+  padding:10px 0 0;
 }
 .modal-overlay.is-open{ opacity:1; pointer-events:auto; }
 
@@ -465,7 +476,7 @@ section, header{ padding:0 24px; }
     radial-gradient(circle at 5% 85%, rgba(240,180,41,.12), transparent 40%),
     #fff;
   border-radius:24px 24px 0 0;
-  padding:28px 24px 32px;
+  padding:28px 24px calc(32px + env(safe-area-inset-bottom));
   transform:translateY(30px);
   transition:transform .3s cubic-bezier(.4,0,.2,1);
   position:relative;
