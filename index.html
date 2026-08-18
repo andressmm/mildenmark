@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mildenmark — Agencia de Marketing Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---------- PALETA ---------- */
+  --pink:#EC1876;
+  --pink-light:#FDE7EF;
+  --orange:#FF7A3D;
+  --teal:#0FBFA0;
+  --teal-light:#DFF9F1;
+  --purple:#8A3FF0;
+  --purple-light:#EEE4FC;
+  --blue:#2E8CF7;
+  --blue-light:#E3F1FE;
+  --yellow:#F0B429;
+  --yellow-light:#FDF3CF;
+  --navy:#11132A;
+  --text-dark:#14151F;
+  --text-gray:#6B7280;
+  --border-soft:#ECECEF;
+
+  --grad-brand: linear-gradient(90deg,#EC1876 0%,#FF7A3D 35%,#0FBFA0 70%,#2E8CF7 100%);
+  --grad-btn: linear-gradient(95deg,#ec1818 0%, #EC1876 0%,#8A3FF0 100%);
+
+  --radius-xl:28px;
+  --radius-lg:20px;
+  --radius-md:16px;
+  --radius-pill:999px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(circle at 20% 15%, rgba(46,140,247,.16), transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(240,180,41,.14), transparent 42%),
+    radial-gradient(circle at 75% 85%, rgba(236,24,118,.13), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(138,63,240,.14), transparent 42%),
+    #F3F3F5;
+  background-attachment:fixed;
+  font-family:'Poppins',system-ui,sans-serif;
+  color:var(--text-dark);
+  display:flex;
+  justify-content:center;
+  padding:10px 0;
+}
+
+.app{
+  width:100%;
+  max-width:430px;
+  background:
+    radial-gradient(circle at 8% 6%, rgba(236,24,118,.09), transparent 32%),
+    radial-gradient(circle at 95% 10%, rgba(46,140,247,.09), transparent 35%),
+    radial-gradient(circle at 88% 92%, rgba(15,191,160,.09), transparent 35%),
+    radial-gradient(circle at 8% 95%, rgba(240,180,41,.09), transparent 32%),
+    radial-gradient(circle at 50% 45%, rgba(138,63,240,.05), transparent 40%),
+    #FFFFFF;
+  overflow:hidden;
+  border-radius:32px;
+  box-shadow:0 20px 60px rgba(0,0,0,.08);
+  position:relative;
+}
+
+section, header{ padding:0 24px; }
+
+/* ---------- PLACEHOLDER DE IMAGEN ---------- */
+.img-slot img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:inherit;
+  display:block;
+}
+.img-slot.on-dark{ border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.04); color:rgba(255,255,255,.6); }
+
+/* ---------- HEADER ---------- */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:24px;
+  padding-bottom:24px;
+  position:relative;
+  z-index:20;
+}
+.brand{ display:flex; align-items:center; gap:10px; }
+.logo-slot{ width:54px; height:54px; border-radius:14px; flex-shrink:0; }
+.brand-text{ display:flex; flex-direction:column; line-height:1.15; }
+.brand-name{ font-weight:700; font-size:19px; color:var(--text-dark); }
+.brand-tag{
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:.06em;
+  background:var(--grad-brand);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.menu-btn{
+  width:44px; height:44px;
+  border-radius:50%;
+  border:none;
+  background:var(--grad-btn);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  flex-shrink:0;
+  position:relative;
+}
+.menu-btn svg{ width:18px; height:18px; transition:opacity .15s ease; }
+.menu-btn .icon-close{ position:absolute; opacity:0; }
+.menu-btn.is-open .icon-burger{ opacity:0; }
+.menu-btn.is-open .icon-close{ opacity:1; }
+
+/* ---------- MENU DESPLEGABLE ---------- */
+.mobile-menu-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(17,19,42,.45);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+  z-index:15;
+  border-radius:32px;
+}
+.mobile-menu-overlay.is-open{ opacity:1; pointer-events:auto; }
+
+.mobile-menu{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  background:#fff;
+  border-radius:0 0 24px 24px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+  padding:96px 24px 24px;
+  transform:translateY(-100%);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  z-index:16;
+}
+.mobile-menu.is-open{ transform:translateY(0); }
+
+.mobile-menu ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+}
+.mobile-menu li{
+  border-bottom:1px solid var(--border-soft);
+}
+.mobile-menu li:last-child{ border-bottom:none; }
+.mobile-menu a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 4px;
+  text-decoration:none;
+  color:var(--text-dark);
+  font-weight:600;
+  font-size:15px;
+  letter-spacing:.02em;
+}
+.mobile-menu a .arrow{
+  margin-left:auto;
+  color:var(--text-gray);
+  font-weight:400;
+}
+.mobile-menu .menu-instagram{ color:var(--pink); }
+.mobile-menu .ig-icon{ width:20px; height:20px; flex-shrink:0; }
+
+/* ---------- HERO ---------- */
+.hero{ padding-bottom:15px; }
+
+.hero-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.hero-top h1{ flex:1; min-width:0; }
+.hero-side-img{
+  width:190px;
+  height:auto;
+  flex-shrink:0;
+  margin-top:6px;
+}
+
+.hero h1{
+  font-size:25px;
+  font-weight:700;
+  line-height:1.12;
+  margin:0 0 16px;
+  letter-spacing:-.01em;
+}
+.hero h1 .text-black{ color:var(--text-dark); display:block; }
+.hero h1 .text-pink{ color:var(--pink); display:block; }
+.hero h1 .text-rainbow{
+  display:block;
+  background:var(--grad-brand);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero h1 .text-hero{ color:var(--text-gray); display:block; font-size:11px; font-weight:300; margin-top:8px; }
+
+
+.hero-buttons{ display:flex; flex-direction:column; gap:12px; margin-bottom:36px; margin-top:20px; }
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:16px 22px;
+  border-radius:var(--radius-pill);
+  font-weight:600;
+  font-size:15px;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  width:100%;
+}
+.btn-primary{
+  background:var(--grad-btn);
+  color:#fff;
+}
+.btn-outline{
+  background:#fff;
+  color:var(--text-dark);
+  border:1.5px solid #1B1C22;
+}
+
+.handwritten{
+  font-family:'Caveat',cursive;
+  font-weight:700;
+  font-size:26px;
+  line-height:1.2;
+  text-align:center;
+  color:var(--text-dark);
+  margin-top:14px;
+}
+.handwritten .underline{
+  display:inline-block;
+  border-bottom:2px solid var(--text-dark);
+  padding-bottom:2px;
+}
+
+/* ---------- INTRO SERVICIOS ---------- */
+.services-intro{ padding-top:8px; padding-bottom:24px; }
+
+.eyebrow{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:var(--purple);
+  margin-bottom:10px;
+}
+.services-intro h2{
+  font-size:26px;
+  font-weight:700;
+  line-height:1.25;
+  margin:0;
+  letter-spacing:-.01em;
+}
+.text-purple{ color:var(--purple); }
+.text-grad-orange{
+  background:linear-gradient(90deg,var(--pink),var(--orange));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ---------- GRID DE SERVICIOS ---------- */
+.services-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:0 14px 28px;
+}
+.card{
+  border-radius:var(--radius-lg);
+  padding:18px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  cursor:pointer;
+  border:none;
+  text-align:left;
+  font-family:inherit;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:hover, .card:focus-visible{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(20,21,31,.1);
+  outline:none;
+}
+.card:active{ transform:translateY(0); }
+.card.card-full{ grid-column:1 / -1; }
+.card.card-full .card-body{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:100%;
+}
+.card.card-full .card-body .card-copy{ flex:1; }
+
+.card-pink{ background:var(--pink-light); }
+.card-purple{ background:var(--purple-light); }
+.card-teal{ background:var(--teal-light); }
+.card-yellow{ background:var(--yellow-light); }
+.card-blue{ background:var(--blue-light); }
+
+.icon-box{
+  width:48px; height:48px;
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.icon-box.bg-pink{ background:#F7C3D3; }
+.icon-box.bg-purple{ background:#D6C0F7; }
+.icon-box.bg-teal{ background:#9FEFD9; }
+.icon-box.bg-yellow{ background:#F9E28A; }
+.icon-box.bg-blue{ background:#B7DBFC; }
+
+.social-icons{ display:flex; gap:6px; }
+.social-icons .icon-box{ width:26px; height:26px; border-radius:8px; }
+
+.card h3{
+  font-size:15.5px;
+  font-weight:700;
+  margin:0;
+  line-height:1.25;
+}
+.card p{
+  font-size:12.5px;
+  color:var(--text-gray);
+  line-height:1.45;
+  margin:0;
+}
+.card-link{
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  margin-top:2px;
+  pointer-events:none;
+}
+.link-pink{ color:var(--pink); }
+.link-purple{ color:var(--purple); }
+.link-teal{ color:var(--teal); }
+.link-yellow{ color:var(--yellow); }
+.link-blue{ color:var(--blue); }
+
+/* ---------- CONFÍAN EN NOSOTROS ---------- */
+.trust{
+  padding-top:8px;
+  padding-bottom:32px;
+  text-align:center;
+}
+.trust-eyebrow{
+  text-align:center;
+  margin-bottom:20px;
+}
+.trust-logos{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:12px;
+}
+.trust-logo{
+  aspect-ratio:1/0.62;
+  background:#F7F7F9;
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-md);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+}
+.trust-logo a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+}
+.trust-logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:grayscale(1);
+  opacity:.7;
+}
+
+/* ---------- CTA FINAL ---------- */
+.cta{
+  margin:0 24px 28px;
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-xl);
+  padding:20px;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:18px;
+}
+.cta-image{
+  flex-shrink:0;
+  width:140px;
+  border-radius:var(--radius-md);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+}
+.cta-content{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:14px;
+}
+.cta-content p{
+  font-size:13.5px;
+  color:var(--text-gray);
+  line-height:1.5;
+  margin:0;
+}
+.cta .btn{
+  width:auto;
+  padding:13px 24px;
+  font-size:14px;
+}
+
+/* ---------- MODAL DE SERVICIOS ---------- */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(17,19,42,.55);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:100;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+  padding:10px 0;
+}
+.modal-overlay.is-open{ opacity:1; pointer-events:auto; }
+
+.modal-box{
+  width:100%;
+  max-width:430px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(236,24,118,.14), transparent 42%),
+    radial-gradient(circle at 92% 15%, rgba(15,191,160,.16), transparent 45%),
+    radial-gradient(circle at 85% 95%, rgba(138,63,240,.13), transparent 42%),
+    radial-gradient(circle at 5% 85%, rgba(240,180,41,.12), transparent 40%),
+    #fff;
+  border-radius:24px 24px 0 0;
+  padding:28px 24px 32px;
+  transform:translateY(30px);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  position:relative;
+  max-height:80vh;
+  overflow-y:auto;
+}
+.modal-overlay.is-open .modal-box{ transform:translateY(0); }
+
+.modal-close{
+  position:absolute;
+  top:18px;
+  right:18px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:none;
+  background:#F3F3F5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.modal-close svg{ width:14px; height:14px; }
+
+.modal-icon{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+}
+.modal-icon svg{ width:26px; height:26px; }
+
+.modal-box h3{
+  font-size:21px;
+  font-weight:700;
+  margin:0 0 12px;
+}
+.modal-box p{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--text-gray);
+  margin:0 0 22px;
+}
+.modal-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:15px 22px;
+  border-radius:var(--radius-pill);
+  font-weight:600;
+  font-size:14px;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  width:100%;
+  background:var(--grad-btn);
+  color:#fff;
+}
+
+/* ---------- MODAL DE CONTACTO ---------- */
+.contact-image{
+  width:60%;
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  margin:0 auto 20px;
+}
+.contact-image img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.contact-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-bottom:4px;
+}
+.contact-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-decoration:none;
+  color:var(--text-dark);
+}
+.contact-row .icon-box{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  flex-shrink:0;
+}
+.contact-row .contact-info{ display:flex; flex-direction:column; line-height:1.3; }
+.contact-row .contact-label{ font-size:11px; color:var(--text-gray); font-weight:500; }
+.contact-row .contact-value{ font-size:14.5px; font-weight:600; }
+
+@media (max-width:380px){
+  .hero-top h1{ font-size:28px; }
+  .hero-side-img{ width:60px; }
+  .services-intro h2{ font-size:23px; }
+  .cta{ flex-direction:column; align-items:flex-start; }
+  .cta-image{ width:100%; height:auto; aspect-ratio:16/9; align-self:stretch; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= MENU DESPLEGABLE ================= -->
+  <div class="mobile-menu-overlay" id="menuOverlay"></div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#portada"><span>Portada</span><span class="arrow">→</span></a></li>
+      <li><a href="#servicios"><span>Nuestros Servicios</span><span class="arrow">→</span></a></li>
+      <li><a href="#clientes"><span>Clientes</span><span class="arrow">→</span></a></li>
+      <li><a href="#hablemos" id="menuHablemosLink"><span>Hablemos</span><span class="arrow">→</span></a></li>
+      <li>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="menu-instagram">
+          <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+            <circle cx="12" cy="12" r="3.6"/>
+            <circle cx="16.6" cy="7.4" r="0.6" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Instagram</span>
+          <span class="arrow">↗</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ================= HEADER ================= -->
+  <header class="topbar" id="portada">
+    <div class="brand">
+      <div class="logo-slot img-slot">
+          <img src="m.png">
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Mildenmark</span>
+        <span class="brand-tag">AGENCIA DE MARKETING DIGITAL</span>
+      </div>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+      <svg class="icon-burger" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-top">
+      <h1>
+        <span class="text-black">Impulsamos</span>
+        <span class="text-pink">marcas.</span>
+        <span class="text-black">Generamos</span>
+        <span class="text-rainbow">resultados.</span>
+        <span class="text-hero">Estrategia, creatividad y tecnología para llevar tu negocio al siguiente nivel.</span>
+      </h1>
+      <img src="estrategias.png" class="hero-side-img" alt="Mildenmark">
+    </div>
+
+    <div class="hero-buttons">
+      <button type="button" class="btn btn-primary" id="heroHablemosBtn">Hablemos <span>→</span></button>
+      <a href="#servicios" class="btn btn-outline">Ver nuestros servicios</a>
+    </div>
+  </section>
+
+  <!-- ================= INTRO SERVICIOS ================= -->
+  <section class="services-intro" id="servicios">
+    <span class="eyebrow">NUESTROS SERVICIOS</span>
+    <h2>Soluciones digitales para hacer <span class="text-purple">crecer</span> tu <span class="text-grad-orange">negocio</span></h2>
+  </section>
+
+  <!-- ================= GRID DE SERVICIOS ================= -->
+  <section class="services-grid">
+
+    <button type="button" class="card card-pink" data-service="marketing">
+      <div class="icon-box bg-pink">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10v4a1 1 0 0 0 1 1h2l7 4V5L6 9H4a1 1 0 0 0-1 1z"/>
+          <path d="M16.3 8.5a4.5 4.5 0 0 1 0 7"/>
+          <path d="M19.3 6a8.3 8.3 0 0 1 0 12"/>
+        </svg>
+      </div>
+      <h3>Marketing Digital</h3>
+      <p>Estrategias que multiplican tu alcance y tu marca.</p>
+      <span class="card-link link-pink">Ver más →</span>
+    </button>
+
+    <button type="button" class="card card-purple" data-service="web">
+      <div class="icon-box bg-purple">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="8.5 7 3.5 12 8.5 17"/>
+          <polyline points="15.5 7 20.5 12 15.5 17"/>
+          <line x1="13.3" y1="5.5" x2="10.7" y2="18.5"/>
+        </svg>
+      </div>
+      <h3>Desarrollo Web</h3>
+      <p>Sitios web y sistemas modernos, agiles y pensados para tu proyecto.</p>
+      <span class="card-link link-purple">Ver más →</span>
+    </button>
+
+    <button type="button" class="card card-teal" data-service="ia">
+      <div class="icon-box bg-teal">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z"/>
+          <path d="M19 15.3l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>
+        </svg>
+      </div>
+      <h3>IA</h3>
+      <p>Inteligencia artificial aplicada a tus procesos para más resultados.</p>
+      <span class="card-link link-teal">Ver más →</span>
+    </button>
+
+    <button type="button" class="card card-yellow" data-service="social">
+      <div class="social-icons">
+        <div class="icon-box bg-yellow">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+            <circle cx="12" cy="12" r="3.6"/>
+            <circle cx="16.6" cy="7.4" r="0.6" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="icon-box bg-yellow">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4v10.3a3.4 3.4 0 1 1-3.4-3.4"/>
+            <path d="M14 4c.4 2.4 2.2 4 4.6 4.2"/>
+          </svg>
+        </div>
+        <div class="icon-box bg-yellow">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="7" r="2"/>
+            <circle cx="18" cy="7" r="2"/>
+            <circle cx="12" cy="18" r="2"/>
+            <path d="M7.6 8.3l3 8M16.4 8.3l-3 8M8 7h8"/>
+          </svg>
+        </div>
+      </div>
+      <h3>Administración de Redes Sociales</h3>
+      <p>Contenido que conecta, comunidades que crecen.</p>
+      <span class="card-link link-yellow">Ver más →</span>
+    </button>
+
+    <button type="button" class="card card-blue card-full" data-service="captacion">
+      <div class="card-body">
+        <div class="icon-box bg-blue">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"/>
+            <circle cx="12" cy="12" r="4.6"/>
+            <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="card-copy">
+          <h3>Captación de Clientes</h3>
+          <p>Atraemos clientes ideales y convertimos oportunidades en ventas.</p>
+        </div>
+        <span class="card-link link-blue" style="white-space:nowrap;">Ver más →</span>
+      </div>
+    </button>
+
+  </section>
+
+  <!-- ================= CONFIAN EN NOSOTROS ================= -->
+  <section class="trust" id="clientes">
+    <span class="eyebrow trust-eyebrow">CONFÍAN EN NOSOTROS</span>
+    <div class="trust-logos">
+      <div class="trust-logo img-slot"><a href="https://www.cronomet.com.ar" target="_blank" rel="noopener"><img src="cronomet.png" alt="Cronomet"></a></div>
+      <div class="trust-logo img-slot"><a href="https://www.instagram.com/losgalgos.eventos/" target="_blank" rel="noopener"><img src="losgalgos.png" alt="Los Galgos Eventos"></a></div>
+            <div class="trust-logo img-slot"><a href="https://www.encarrera.com.ar" target="_blank" rel="noopener"><img src="encarrera.png" alt="Encarrera"></a></div>
+<div class="trust-logo img-slot"><a href="https://www.instagram.com/jesusesreyconcordia/" target="_blank" rel="noopener"><img src="jer.png" alt="Jesus es Rey"></a></div>
+      <div class="trust-logo img-slot"><a href="https://www.instagram.com/calendario.runner/" target="_blank" rel="noopener"><img src="ce.png" alt="Corre y enterate"></a></div>
+      <div class="trust-logo img-slot"><a href="https://www.trialapaz.com.ar" target="_blank" rel="noopener"><img src="tlp.png" alt="Triatlon de La Paz"></a></div>
+      <div class="trust-logo img-slot"><a href="https://www.igleapp.com.ar" target="_blank" rel="noopener"><img src="igleapp.png" alt="Igleapp"></a></div>
+
+    </div>
+  </section>
+
+  <!-- ================= CTA FINAL ================= -->
+  <section class="cta" id="hablemos">
+    <div class="cta-image img-slot">
+      <img src="siguiente_nivel.png" alt="Siguiente nivel">
+    </div>
+    <div class="cta-content">
+      <p>Conversemos sobre tu proyecto.</p>
+      <button type="button" class="btn btn-primary" id="ctaContactanosBtn">Contactanos <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- ================= MODAL DE SERVICIOS ================= -->
+  <div class="modal-overlay" id="serviceModalOverlay">
+    <div class="modal-box" id="serviceModalBox">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#14151F" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+      <div class="modal-icon" id="modalIconBox"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <a href="#hablemos" class="modal-cta" id="modalCtaBtn">Quiero este servicio →</a>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE CONTACTO ================= -->
+  <div class="modal-overlay" id="contactModalOverlay">
+    <div class="modal-box" id="contactModalBox">
+      <button type="button" class="modal-close" id="contactModalCloseBtn" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#14151F" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+      <div class="contact-image img-slot">
+        <img src="siguiente_nivel.png" alt="Siguiente nivel">
+      </div>
+      <h3>Hablemos</h3>
+      <div class="contact-list">
+        <a href="whatsapp://send?phone=543456263861" class="contact-row">
+          <div class="icon-box bg-teal" style="color:var(--teal);">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2z"/></svg>
+          </div>
+          <div class="contact-info">
+            <span class="contact-label">Celular</span>
+            <span class="contact-value">3456263861</span>
+          </div>
+        </a>
+        <a href="mailto:mildenmark@gmail.com" class="contact-row">
+          <div class="icon-box bg-purple" style="color:var(--purple);">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+          </div>
+          <div class="contact-info">
+            <span class="contact-label">Mail</span>
+            <span class="contact-value">mildenmark@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/mildenmark" target="_blank" rel="noopener" class="contact-row">
+          <div class="icon-box bg-pink" style="color:var(--pink);">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="0.6" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div class="contact-info">
+            <span class="contact-label">Instagram</span>
+            <span class="contact-value">@mildenmark</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ---------- DATOS DE LOS SERVICIOS ----------
+  const services = {
+    marketing: {
+      title: "Marketing Digital",
+      colorBg: "#F7C3D3",
+      color: "var(--pink)",
+      text: "Diseñamos estrategias de marketing digital 360° que combinan investigación de mercado, segmentación de audiencia y contenido creativo. Trabajamos con objetivos claros y métricas concretas para multiplicar tu alcance, atraer más clientes y fortalecer tu marca en cada canal digital.",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#14151F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h2l7 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M16.3 8.5a4.5 4.5 0 0 1 0 7"/><path d="M19.3 6a8.3 8.3 0 0 1 0 12"/></svg>`
+    },
+    web: {
+      title: "Desarrollo Web",
+      colorBg: "#D6C0F7",
+      color: "var(--purple)",
+      text: "Creamos sitios web rápidos, responsivos y optimizados para conversión. Combinamos diseño UX/UI moderno con tecnología de punta para que tu página no solo luzca increíble, sino que también genere resultados reales para tu negocio. Desarrollamos sistemas online a medida, integraciones y funcionalidades que se adaptan a tus necesidades específicas.",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#14151F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="8.5 7 3.5 12 8.5 17"/><polyline points="15.5 7 20.5 12 15.5 17"/><line x1="13.3" y1="5.5" x2="10.7" y2="18.5"/></svg>`
+    },
+    ia: {
+      title: "Aplicación de IA",
+      colorBg: "#9FEFD9",
+      color: "var(--teal)",
+      text: "Implementamos soluciones de inteligencia artificial adaptadas a tus procesos: automatización de tareas, chatbots, análisis predictivo y modelos a medida, para que tomes mejores decisiones y ahorres tiempo y recursos en tu operación diaria.",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#14151F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z"/><path d="M19 15.3l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>`
+    },
+    social: {
+      title: "Administración de Redes Sociales",
+      colorBg: "#F9E28A",
+      color: "var(--yellow)",
+      text: "Gestionamos tus redes sociales de punta a punta: creación de contenido, calendario editorial, community management y análisis de métricas, para construir una comunidad activa, fiel y en constante crecimiento alrededor de tu marca.",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#14151F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="0.6" fill="#14151F" stroke="none"/></svg>`
+    },
+    captacion: {
+      title: "Captación de Clientes",
+      colorBg: "#B7DBFC",
+      color: "var(--blue)",
+      text: "Diseñamos embudos de conversión y campañas de captación enfocadas en atraer leads calificados y transformarlos en clientes reales, maximizando el retorno de tu inversión publicitaria en cada etapa del proceso.",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#14151F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="#14151F" stroke="none"/></svg>`
+    }
+  };
+
+  // ---------- MODAL DE SERVICIOS ----------
+  const modalOverlay = document.getElementById('serviceModalOverlay');
+  const modalIconBox = document.getElementById('modalIconBox');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalText = document.getElementById('modalText');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+  function openServiceModal(key){
+    const data = services[key];
+    if(!data) return;
+    modalIconBox.style.background = data.colorBg;
+    modalIconBox.style.color = data.color;
+    modalIconBox.innerHTML = data.icon;
+    modalTitle.textContent = data.title;
+    modalText.textContent = data.text;
+    modalOverlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeServiceModal(){
+    modalOverlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-service]').forEach(card => {
+    card.addEventListener('click', () => openServiceModal(card.getAttribute('data-service')));
+  });
+
+  modalCloseBtn.addEventListener('click', closeServiceModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if(e.target === modalOverlay) closeServiceModal();
+  });
+
+  // ---------- MODAL DE CONTACTO ----------
+  const contactOverlay = document.getElementById('contactModalOverlay');
+  const contactCloseBtn = document.getElementById('contactModalCloseBtn');
+
+  function openContactModal(e){
+    if(e) e.preventDefault();
+    closeServiceModal();
+    closeMenu();
+    contactOverlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeContactModal(){
+    contactOverlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('heroHablemosBtn').addEventListener('click', openContactModal);
+  document.getElementById('ctaContactanosBtn').addEventListener('click', openContactModal);
+  document.getElementById('menuHablemosLink').addEventListener('click', openContactModal);
+  document.getElementById('modalCtaBtn').addEventListener('click', openContactModal);
+
+  contactCloseBtn.addEventListener('click', closeContactModal);
+  contactOverlay.addEventListener('click', (e) => {
+    if(e.target === contactOverlay) closeContactModal();
+  });
+
+  // ---------- MENU HAMBURGUESA ----------
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuOverlay = document.getElementById('menuOverlay');
+
+  function toggleMenu(){
+    const isOpen = mobileMenu.classList.toggle('is-open');
+    menuOverlay.classList.toggle('is-open', isOpen);
+    menuBtn.classList.toggle('is-open', isOpen);
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  function closeMenu(){
+    mobileMenu.classList.remove('is-open');
+    menuOverlay.classList.remove('is-open');
+    menuBtn.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  menuBtn.addEventListener('click', toggleMenu);
+  menuOverlay.addEventListener('click', closeMenu);
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // ---------- ESC PARA CERRAR ----------
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){
+      closeServiceModal();
+      closeContactModal();
+      closeMenu();
+    }
+  });
+</script>
+
+</body>
+</html>
